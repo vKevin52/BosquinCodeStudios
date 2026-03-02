@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Editor de Video - BosquínCode Studios</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="container">
+      <header>
+        <h1>Mini Editor de Video</h1>
+        <p>
+          Carga un video, define el inicio y fin del recorte, agrega un texto de marca de agua
+          y exporta el clip.
+        </p>
+      </header>
+
+      <section class="panel">
+        <label for="videoInput" class="input-label">Selecciona tu video</label>
+        <input id="videoInput" type="file" accept="video/*" />
+      </section>
+
+      <section class="editor-grid">
+        <div class="player-panel panel">
+          <video id="video" controls></video>
+          <div class="meta" id="videoMeta">Sin video cargado.</div>
+        </div>
+
+        <div class="controls panel">
+          <h2>Controles de edición</h2>
+
+          <label for="startTime">Inicio (segundos)</label>
+          <input id="startTime" type="number" min="0" step="0.1" value="0" />
+
+          <label for="endTime">Fin (segundos)</label>
+          <input id="endTime" type="number" min="0" step="0.1" value="0" />
+
+          <label for="watermark">Texto de marca de agua</label>
+          <input id="watermark" type="text" placeholder="Ej: Bosquín Studio" />
+
+          <label for="fontSize">Tamaño de texto (px)</label>
+          <input id="fontSize" type="number" min="16" max="72" value="28" />
+
+          <div class="actions">
+            <button id="previewBtn">Previsualizar recorte</button>
+            <button id="exportBtn">Exportar clip</button>
+          </div>
+
+          <div id="status" class="status">Cargando editor...</div>
+          <a id="downloadLink" class="download hidden" download="clip-editado.webm">Descargar clip</a>
+        </div>
+      </section>
+
+      <section class="panel notes">
+        <h2>Notas</h2>
+        <ul>
+          <li>La exportación se guarda en formato <strong>WebM</strong>.</li>
+          <li>Este prototipo funciona en navegadores modernos (Chrome/Edge/Firefox).</li>
+          <li>Para edición profesional (transiciones, capas múltiples, etc.) conviene integrar FFmpeg/WASM.</li>
+        </ul>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
